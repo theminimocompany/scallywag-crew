@@ -228,3 +228,37 @@ export function ClSkeleton({ rows = 3, label = 'Loading races' }: { rows?: numbe
     </div>
   )
 }
+
+export function ClEmpty({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
+  return (
+    <div className="cl-empty">
+      <span className="cl-empty__mark" aria-hidden="true">/</span>
+      <h3>{title}</h3>
+      {hint && <p>{hint}</p>}
+      {action}
+    </div>
+  )
+}
+
+export function ClPageHeader({
+  eyebrow,
+  title,
+  description,
+  actions,
+}: {
+  eyebrow: string
+  title: string
+  description?: string
+  actions?: ReactNode
+}) {
+  return (
+    <div className="cl-page-header">
+      <div>
+        <p className="cl-eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        {description && <p className="cl-page-header__description">{description}</p>}
+      </div>
+      {actions && <div className="cl-page-header__actions">{actions}</div>}
+    </div>
+  )
+}
