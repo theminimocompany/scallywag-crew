@@ -22,7 +22,7 @@ function rowsForPreview(preview?: AccountHomePreview): Membership[] | null {
 }
 
 /** Post-login home: every team you admin, plus the console entry if you have it. */
-export default function AccountHome({ email, preview }: { email: string; preview?: AccountHomePreview }) {
+export default function AccountHome({ email, userId, preview }: { email: string; userId: string; preview?: AccountHomePreview }) {
   const [rows, setRows] = useState<Membership[] | null>(() => rowsForPreview(preview))
   const [err, setErr] = useState<string | null>(preview === 'error' ? 'We couldn’t load your teams. Try again.' : null)
   const [previewNotice, setPreviewNotice] = useState<string | null>(null)
@@ -35,6 +35,7 @@ export default function AccountHome({ email, preview }: { email: string; preview
     }
     const { data, error } = await supabase
       .from('tenant_members').select('tenant_id, tenants(name,slug,status)')
+      .eq('user_id', userId)
     if (error) setErr(error.message)
     else setRows(data as unknown as Membership[])
   }

@@ -202,7 +202,7 @@ export default function App() {
     if (page === 'account') {
       const allowed: AccountHomePreview[] = ['default', 'loading', 'empty', 'error', 'suspended']
       const preview = allowed.includes(state as AccountHomePreview) ? state as AccountHomePreview : 'default'
-      return <AccountHome key={`account-${preview}`} email="alex@example.com" preview={preview} />
+      return <AccountHome key={`account-${preview}`} email="alex@example.com" userId="synthetic-user" preview={preview} />
     }
     if (page === 'wizard') {
       const allowed: OnboardPreview[] = [
@@ -291,7 +291,7 @@ export default function App() {
       sessionStorage.setItem('crewlist_auth_return', '/login')
       return <AdminLogin crewlist />
     }
-    return <AccountHome email={session.user.email ?? ''} />
+    return <AccountHome email={session.user.email ?? ''} userId={session.user.id} />
   }
 
   // ---- co-admin invite acceptance ----
