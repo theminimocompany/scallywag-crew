@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { navigate } from '@/lib/hash'
 import { ConsoleChrome, StatusChip } from '@/components/ConsoleChrome'
 import {
@@ -50,7 +50,7 @@ export default function ConsoleTeamDetail({
   const [actionErr, setActionErr] = useState<string | null>(null)
   const [confirmSuspend, setConfirmSuspend] = useState(preview === 'confirm')
 
-  async function load() {
+  const load = useCallback(async () => {
     setErr(null)
     if (preview) {
       setAllowed(true)
@@ -83,12 +83,12 @@ export default function ConsoleTeamDetail({
     } catch (e) {
       setErr(errText(e))
     }
-  }
+  }, [preview, teamId])
   useEffect(() => {
     if (preview) return
     const timer = window.setTimeout(() => { void load() }, 0)
     return () => window.clearTimeout(timer)
-  }, [teamId, preview])
+  }, [load, preview])
 
   async function run(fn: () => Promise<void>, message: string, onPreview?: () => void) {
     setBusy(true); setActionErr(null); setNotice(null)

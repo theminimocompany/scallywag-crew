@@ -38,7 +38,10 @@ export default function App() {
   const route = useHash()
   const [session, setSession] = useState<Session | null>(null)
   const [authReady, setAuthReady] = useState(false)
-  const [tenantLoad, setTenantLoad] = useState<TenantLoad>({ state: 'loading' })
+  const [tenantResult, setTenantResult] = useState<{
+    slug: string
+    load: Exclude<TenantLoad, { state: 'loading' }>
+  } | null>(null)
 
   useEffect(() => {
     const previewRoute = segments(currentRoute())
@@ -142,17 +145,20 @@ export default function App() {
     setTenantSlug(slug)
     clearTenantCache()
     setTeamName(TEAM_NAME) // fallback wordmark until the real name lands
-    setTenantLoad({ state: 'loading' })
     let cancelled = false
     getTenant()
       .then(t => {
         if (cancelled) return
         setTeamName(t.name)
-        setTenantLoad({ state: 'ok', status: t.status ?? 'active', id: t.id })
+        setTenantResult({ slug, load: { state: 'ok', status: t.status ?? 'active', id: t.id } })
       })
-      .catch(() => { if (!cancelled) setTenantLoad({ state: 'notfound' }) })
+      .catch(() => { if (!cancelled) setTenantResult({ slug, load: { state: 'notfound' } }) })
     return () => { cancelled = true }
   }, [slug])
+
+  const tenantLoad: TenantLoad = slug && tenantResult?.slug === slug
+    ? tenantResult.load
+    : { state: 'loading' }
 
   const signOut = async () => { await supabase.auth.signOut() }
   const center = (node: React.ReactNode) => <div className="min-h-100dvh grid place-content-center">{node}</div>
@@ -302,7 +308,7 @@ export default function App() {
       sessionStorage.setItem('crewlist_auth_return', currentRoute())
       return <InviteAuth token={token} />
     }
-    return <AcceptInvite token={token} email={session.user.email ?? ''} onSignOut={signOut} />
+    return <AcceptInvite key={token || 'incomplete'} token={token} email={session.user.email ?? ''} onSignOut={signOut} />
   }
 
   // The neutral Crewlist homepage lives at the root. Team schedules retain

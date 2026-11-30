@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { navigate } from '@/lib/hash'
 import { ClAuthShell, ClButton, ClEmpty, ClNotice, ClSkeleton, ClStatus } from '@/components/CrewlistUI'
@@ -27,7 +27,7 @@ export default function AccountHome({ email, userId, preview }: { email: string;
   const [err, setErr] = useState<string | null>(preview === 'error' ? 'We couldn’t load your teams. Try again.' : null)
   const [previewNotice, setPreviewNotice] = useState<string | null>(null)
 
-  async function load() {
+  const load = useCallback(async () => {
     setErr(null)
     if (preview) {
       setRows(preview === 'empty' ? [] : PREVIEW_TEAMS)
@@ -38,8 +38,12 @@ export default function AccountHome({ email, userId, preview }: { email: string;
       .eq('user_id', userId)
     if (error) setErr(error.message)
     else setRows(data as unknown as Membership[])
-  }
-  useEffect(() => { if (!preview) void load() }, [preview])
+  }, [preview, userId])
+  useEffect(() => {
+    if (preview) return
+    const timer = window.setTimeout(() => { void load() }, 0)
+    return () => window.clearTimeout(timer)
+  }, [load, preview])
 
   function goToJoin() {
     if (preview) {

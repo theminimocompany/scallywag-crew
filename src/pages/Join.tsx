@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import { appUrl, navigate } from '@/lib/hash'
@@ -24,11 +24,11 @@ function slugify(name: string): string {
 }
 
 export default function Join({ session, preview }: { session: Session | null; preview?: JoinPreview }) {
-  const pending = (() => {
+  const [pending] = useState<{ name: string; slug: string } | null>(() => {
     if (preview) return null
     try { return JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null') as { name: string; slug: string } | null }
     catch { return null }
-  })()
+  })
   const hasPreviewDetails = !!preview && preview !== 'default' && preview !== 'validation'
   const [name, setName] = useState(pending?.name ?? (hasPreviewDetails ? 'Sea Wolf' : ''))
   const [slug, setSlug] = useState(pending?.slug ?? (hasPreviewDetails ? 'sea-wolf' : ''))
@@ -50,6 +50,7 @@ export default function Join({ session, preview }: { session: Session | null; pr
   const [sent, setSent] = useState(preview === 'sent')
   const [previewSimulation, setPreviewSimulation] = useState<string | null>(null)
   const creating = useRef(false)
+  const creationDetails = useRef<{ name: string; slug: string } | null>(pending)
 
   const validSlug = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(slug)
   const signedIn = !!session || preview === 'signed-in'
@@ -58,7 +59,6 @@ export default function Join({ session, preview }: { session: Session | null; pr
   // Live availability check (anon can read tenant slugs by design).
   useEffect(() => {
     if (preview) return
-    setAvailable(null)
     if (!validSlug) return
     const t = setTimeout(() => {
       checkSlugAvailable(slug).then(setAvailable).catch(() => setAvailable(null))
@@ -66,7 +66,7 @@ export default function Join({ session, preview }: { session: Session | null; pr
     return () => clearTimeout(t)
   }, [preview, slug, validSlug])
 
-  async function finishCreate(details: { name: string; slug: string }) {
+  const finishCreate = useCallback(async (details: { name: string; slug: string }) => {
     if (creating.current) return
     creating.current = true
     setBusy(true)
@@ -86,17 +86,17 @@ export default function Join({ session, preview }: { session: Session | null; pr
       setBusy(false)
       setErr(error.code === '23505' ? 'That team link is taken — try another.' : (error.message ?? String(e)))
     }
-  }
+  }, [preview])
 
   // Once signed in (password sign-up, or returning from the emailed link),
-  // finish creating the team from the stashed pending details.
+  // finish creating the team from the stashed pending details. The details ref
+  // prevents later form edits from retriggering a failed creation attempt.
   useEffect(() => {
     if (preview || !session || creating.current) return
-    let details = pending
-    if (!details && name.trim() && validSlug) details = { name: name.trim(), slug }
+    const details = creationDetails.current
     if (!details) return
     queueMicrotask(() => { void finishCreate(details) })
-  }, [preview, session])
+  }, [preview, session, finishCreate])
 
   function goTo(destination: string) {
     if (preview) {
@@ -113,8 +113,9 @@ export default function Join({ session, preview }: { session: Session | null; pr
     if (!name.trim()) return setErr('Give your team a name.')
     if (!validSlug) return setErr('Team link: 3–40 chars, lowercase letters, numbers and dashes.')
     if (available === false) return setErr('That team link is taken — try another.')
+    creationDetails.current = { name: name.trim(), slug }
     if (!preview) {
-      sessionStorage.setItem(PENDING_KEY, JSON.stringify({ name: name.trim(), slug }))
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify(creationDetails.current))
       sessionStorage.setItem('crewlist_auth_return', '/join')
     }
 
@@ -183,7 +184,15 @@ export default function Join({ session, preview }: { session: Session | null; pr
             required
             maxLength={60}
             value={name}
-            onChange={e => { setName(e.target.value); if (!slugTouched) setSlug(slugify(e.target.value)) }}
+            onChange={e => {
+              const nextName = e.target.value
+              setName(nextName)
+              if (!slugTouched) {
+                const nextSlug = slugify(nextName)
+                if (nextSlug !== slug) setAvailable(null)
+                setSlug(nextSlug)
+              }
+            }}
           />
 
           <div className="cl-team-link">
@@ -198,7 +207,12 @@ export default function Join({ session, preview }: { session: Session | null; pr
             <p>This is the link your crew will bookmark. It can’t be changed later.</p>
             <ClButton variant="text" size="small" onClick={() => {
               const next = window.prompt('Customise your team link (lowercase, dashes):', slug)
-              if (next !== null) { setSlug(slugify(next)); setSlugTouched(true) }
+              if (next !== null) {
+                const nextSlug = slugify(next)
+                if (nextSlug !== slug) setAvailable(null)
+                setSlug(nextSlug)
+                setSlugTouched(true)
+              }
             }}>
               Customise link
             </ClButton>

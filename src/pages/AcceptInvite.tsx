@@ -36,27 +36,21 @@ export default function AcceptInvite({ token, email, onSignOut, preview }: {
   onSignOut: () => Promise<void>
   preview?: AcceptInvitePreview
 }) {
+  const incomplete = !preview && !token
   const [stage, setStage] = useState<'accepting' | 'success' | 'error'>(
-    preview === 'success' ? 'success' : preview === 'error' || preview === 'incomplete' ? 'error' : 'accepting',
+    preview === 'success' ? 'success' : preview === 'error' || preview === 'incomplete' || incomplete ? 'error' : 'accepting',
   )
   const [team, setTeam] = useState<AcceptedTeam | null>(preview === 'success' ? PREVIEW_TEAM : null)
   const [err, setErr] = useState<string | null>(
-    preview === 'incomplete' ? 'This invite link is incomplete. Ask the team admin for a fresh link.'
+    preview === 'incomplete' || incomplete ? 'This invite link is incomplete. Ask the team admin for a fresh link.'
       : preview === 'error' ? 'This invitation is invalid, expired, or was sent to another email address.' : null,
   )
   const [attempt, setAttempt] = useState(0)
   const [previewAction, setPreviewAction] = useState('Synthetic acceptance state. Invitation redemption, tenant lookup, sign-out, recovery storage and navigation are disabled in this preview.')
 
   useEffect(() => {
-    if (preview) return
+    if (preview || !token) return
     let cancelled = false
-    if (!token) {
-      setStage('error')
-      setErr('This invite link is incomplete. Ask the team admin for a fresh link.')
-      return
-    }
-    setStage('accepting')
-    setErr(null)
     redeemOnce(token)
       .then(accepted => {
         // Do not replay a cached success if this link is revisited later or by
@@ -108,6 +102,8 @@ export default function AcceptInvite({ token, email, onSignOut, preview }: {
       setPreviewAction('Acceptance retry was simulated locally. No invitation RPC or tenant lookup was sent.')
       return
     }
+    setStage('accepting')
+    setErr(null)
     setAttempt(n => n + 1)
   }
 

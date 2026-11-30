@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { navigate } from '@/lib/hash'
 import { ConsoleChrome, StatusChip } from '@/components/ConsoleChrome'
 import {
@@ -62,7 +62,7 @@ export default function ConsoleTeams({
   const [counts, setCounts] = useState<Counts | null>(hasPreviewData ? previewCounts : null)
   const [err, setErr] = useState<string | null>(preview === 'error' ? 'Synthetic connection failure for this preview.' : null)
 
-  async function load() {
+  const load = useCallback(async () => {
     setErr(null)
     if (preview) {
       setAllowed(true)
@@ -82,12 +82,12 @@ export default function ConsoleTeams({
     } catch (e) {
       setErr(errText(e))
     }
-  }
+  }, [preview])
   useEffect(() => {
     if (preview) return
     const timer = window.setTimeout(() => { void load() }, 0)
     return () => window.clearTimeout(timer)
-  }, [preview])
+  }, [load, preview])
 
   const totalSignups = counts ? Object.values(counts.signups).reduce((a, b) => a + b, 0) : 0
 
