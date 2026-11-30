@@ -138,7 +138,7 @@ export default function AcceptInvite({ token, email, onSignOut, preview }: {
 
         {stage === 'success' && team && (
           <div className="cl-auth-stack">
-            <span className="cl-onboard-success-mark" aria-hidden="true">✓</span>
+            <span className="cl-onboard-success-mark cl-onboard-success-mark--accent" aria-hidden="true">✓</span>
             <div className="cl-auth-heading cl-invite-heading">
               <p className="cl-eyebrow">INVITE ACCEPTED</p>
               <h1>You’re now an admin of {team.name}</h1>
