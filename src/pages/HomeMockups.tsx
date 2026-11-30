@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react'
 import { navigate } from '@/lib/hash'
+import { CrewlistBrand } from '@/components/CrewlistUI'
 import './home-mockups.css'
 import { offshoreRacingImage } from './offshore-racing-image'
 
@@ -38,11 +39,10 @@ function ScrollButton({ to, className, children }: { to: string; className: stri
   return <button type="button" className={className} onClick={() => scrollTo(to)}>{children}</button>
 }
 
-function Wordmark({ className = '', to = '/mockups' }: { className?: string; to?: string }) {
+function Wordmark({ className = '', to = '/mockups', compact = false }: { className?: string; to?: string; compact?: boolean }) {
   return (
     <RouteButton to={to} className={`mock-wordmark ${className}`}>
-      <span className="mock-wordmark-mark" aria-hidden="true"><i /><i /><i /></span>
-      <span>Crewlist</span>
+      <CrewlistBrand compact={compact} />
     </RouteButton>
   )
 }
@@ -82,7 +82,7 @@ function ProductPreview({ dark = false, wordmarkTo = '/mockups' }: { dark?: bool
   return (
     <div className={`product-preview ${dark ? 'product-preview-dark' : ''}`} aria-label="Illustrative Crewlist race schedule">
       <div className="product-preview-top">
-        <Wordmark to={wordmarkTo} />
+        <Wordmark to={wordmarkTo} compact />
         <span className="product-preview-team">Scallywag by Crewlist</span>
       </div>
       <div className="product-preview-body">

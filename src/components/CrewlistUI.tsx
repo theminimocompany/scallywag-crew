@@ -5,11 +5,16 @@ function classes(...values: Array<string | false | undefined>) {
   return values.filter(Boolean).join(' ')
 }
 
-/** Crewlist brand mark. Wrap in a button or link only when it navigates. */
+/** The single interface mark; do not fork its geometry into page-specific CSS. */
+export function CrewlistMark({ compact = false }: { compact?: boolean }) {
+  return <span className={classes('cl-brand__mark', compact && 'cl-brand__mark--compact')} aria-hidden="true"><i /><i /><i /></span>
+}
+
+/** Crewlist brand lockup. Wrap in a button or link only when it navigates. */
 export function CrewlistBrand({ compact = false }: { compact?: boolean }) {
   return (
     <span className={classes('cl-brand', compact && 'cl-brand--compact')}>
-      <span className="cl-brand__mark" aria-hidden="true"><i /><i /><i /></span>
+      <CrewlistMark compact={compact} />
       <span>Crewlist</span>
     </span>
   )
@@ -18,6 +23,7 @@ export function CrewlistBrand({ compact = false }: { compact?: boolean }) {
 export function TeamBrand({ teamName }: { teamName: string }) {
   return (
     <span className="cl-team-brand">
+      <CrewlistMark compact />
       <span>{teamName}</span>
       <span>by Crewlist</span>
     </span>
@@ -219,40 +225,6 @@ export function ClSkeleton({ rows = 3, label = 'Loading races' }: { rows?: numbe
         </div>
       ))}
       <span className="cl-sr-only">{label}</span>
-    </div>
-  )
-}
-
-export function ClEmpty({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
-  return (
-    <div className="cl-empty">
-      <span className="cl-empty__mark" aria-hidden="true">/</span>
-      <h3>{title}</h3>
-      {hint && <p>{hint}</p>}
-      {action}
-    </div>
-  )
-}
-
-export function ClPageHeader({
-  eyebrow,
-  title,
-  description,
-  actions,
-}: {
-  eyebrow: string
-  title: string
-  description?: string
-  actions?: ReactNode
-}) {
-  return (
-    <div className="cl-page-header">
-      <div>
-        <p className="cl-eyebrow">{eyebrow}</p>
-        <h1>{title}</h1>
-        {description && <p className="cl-page-header__description">{description}</p>}
-      </div>
-      {actions && <div className="cl-page-header__actions">{actions}</div>}
     </div>
   )
 }

@@ -13,10 +13,7 @@ export function PublicHeader({ right }: { right?: React.ReactNode }) {
           onClick={() => navigate(`/t/${currentTenantSlug()}/schedule`)}
           aria-label={`${teamName} home`}
         >
-          {teamName}
-          <span style={{ marginLeft: 8, fontSize: 11, letterSpacing: '0.04em', fontWeight: 600, color: 'hsl(var(--royal))', textTransform: 'none' }}>
-            by Crewlist
-          </span>
+          <TeamBrand teamName={teamName} />
         </button>
         <div className="flex items-center gap-2">
           <button

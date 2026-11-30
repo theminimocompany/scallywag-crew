@@ -23,11 +23,7 @@
   font-size: 22px;
   cursor: pointer;
 }
-.mock-wordmark-mark { display: inline-flex; align-items: flex-end; gap: 2px; width: 21px; height: 21px; }
-.mock-wordmark-mark i { display: block; width: 5px; background: currentColor; transform: skew(-16deg); }
-.mock-wordmark-mark i:nth-child(1) { height: 10px; }
-.mock-wordmark-mark i:nth-child(2) { height: 17px; }
-.mock-wordmark-mark i:nth-child(3) { height: 13px; }
+.mock-wordmark .cl-brand { color: inherit; }
 .mock-nav-link {
   min-height: 44px;
   padding: 0 10px;
@@ -109,7 +105,6 @@
   background: #fff;
 }
 .product-preview-top .mock-wordmark { font-size: 17px; }
-.product-preview-top .mock-wordmark-mark { transform: scale(0.8); }
 .product-preview-team { color: #536273; font-size: 12px; }
 .product-preview-body { padding: 30px; }
 .product-preview-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
