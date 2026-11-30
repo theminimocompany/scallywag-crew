@@ -151,7 +151,7 @@ export default function AcceptInvite({ token, email, onSignOut, preview }: {
 
         {stage === 'error' && (
           <div className="cl-auth-stack">
-            <div className="cl-auth-heading cl-invite-heading">
+            <div className="cl-auth-heading">
               <p className="cl-eyebrow">CO-ADMIN INVITE</p>
               <h1>We couldn’t accept this invite</h1>
               <p>You’re signed in as <span className="cl-auth-email">{email}</span>. If the invite was sent to another address, sign out and use that email instead.</p>
