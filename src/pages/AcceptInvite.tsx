@@ -138,7 +138,7 @@ export default function AcceptInvite({ token, email, onSignOut, preview }: {
 
         {stage === 'success' && team && (
           <div className="cl-auth-stack">
-            <span className="cl-onboard-success-mark cl-onboard-success-mark--accent" aria-hidden="true">✓</span>
+            <span className="cl-onboard-success-mark" style={{ background: 'var(--cl-accent-soft)', color: 'var(--cl-accent)' }} aria-hidden="true">✓</span>
             <div className="cl-auth-heading cl-invite-heading">
               <p className="cl-eyebrow">INVITE ACCEPTED</p>
               <h1>You’re now an admin of {team.name}</h1>
@@ -151,7 +151,7 @@ export default function AcceptInvite({ token, email, onSignOut, preview }: {
 
         {stage === 'error' && (
           <div className="cl-auth-stack">
-            <div className="cl-auth-heading">
+            <div className="cl-auth-heading cl-invite-heading">
               <p className="cl-eyebrow">CO-ADMIN INVITE</p>
               <h1>We couldn’t accept this invite</h1>
               <p>You’re signed in as <span className="cl-auth-email">{email}</span>. If the invite was sent to another address, sign out and use that email instead.</p>
