@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   fetchRaces, fetchAllSignups, addRace,
   groupByMonth, type Race, type Signup,
@@ -23,7 +23,7 @@ export default function AdminRaces({ preview }: { preview?: AdminRacesPreview })
   const [location, setLocation] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const load = () => {
+  const load = useCallback(() => {
     if (preview) {
       setErr(null)
       setRaces(preview === 'empty' ? [] : [...previewRaces])
@@ -34,9 +34,12 @@ export default function AdminRaces({ preview }: { preview?: AdminRacesPreview })
     Promise.all([fetchRaces(), fetchAllSignups()])
       .then(([r, s]) => { setRaces(r); setSignups(s) })
       .catch(e => setErr(e.message))
-  }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!preview) load() }, [])
+  }, [preview])
+  useEffect(() => {
+    if (preview) return
+    const timer = window.setTimeout(() => { void load() }, 0)
+    return () => window.clearTimeout(timer)
+  }, [load, preview])
 
   const today = new Date().toISOString().slice(0, 10)
   const counts = useMemo(() => {

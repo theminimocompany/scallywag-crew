@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   getTenant, fetchRaces, updateTeamName, setRaceHidden, setRaceSignupClosed,
   listAdmins, listInvites, createInvite, revokeInvite, removeAdmin, fmtDate, errorText,
@@ -31,13 +31,13 @@ export default function AdminSettings({ preview }: { preview?: AdminSettingsPrev
   const [adminMsg, setAdminMsg] = useState(preview === 'invite' ? 'Invite created for new.admin@testing101.invalid — send them the link below.' : '')
   const [adminErr, setAdminErr] = useState('')
   const [invites, setInvites] = useState<InviteInfo[]>(populatedPreview ? previewInvites.map(invite => ({ ...invite })) : [])
-  const [inviteLink, setInviteLink] = useState('')
+  const [inviteLink, setInviteLink] = useState(() => preview === 'invite' ? appUrl(`/invite/${PREVIEW_INVITE_TOKEN}`) : '')
   const [copied, setCopied] = useState(false)
   const [removeTarget, setRemoveTarget] = useState<string | null>(preview === 'remove' ? previewAdmins[1].email : null)
   const [removeStage, setRemoveStage] = useState<1 | 2>(1)
   const [removeBusy, setRemoveBusy] = useState(false)
 
-  async function load() {
+  const load = useCallback(async () => {
     if (preview) {
       setTenant({ ...previewTenant })
       setNameDraft(previewTenant.name)
@@ -61,12 +61,12 @@ export default function AdminSettings({ preview }: { preview?: AdminSettingsPrev
     } finally {
       setLoading(false)
     }
-  }
+  }, [preview])
   useEffect(() => {
-    if (!preview) load()
-    else if (preview === 'invite') setInviteLink(appUrl(`/invite/${PREVIEW_INVITE_TOKEN}`))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (preview) return
+    const timer = window.setTimeout(() => { void load() }, 0)
+    return () => window.clearTimeout(timer)
+  }, [load, preview])
 
   const today = new Date().toISOString().slice(0, 10)
   const upcoming = races.filter(r => r.race_date >= today)

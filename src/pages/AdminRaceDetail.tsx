@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   fetchRaces, fetchRaceSignups, fetchCrewAll,
   setSignupStatus, removeSignup, addToSelected, updateRaceDetails, deleteRace,
@@ -31,7 +31,7 @@ export default function AdminRaceDetail({ raceId, preview }: { raceId: string; p
   const [deleteBusy, setDeleteBusy] = useState(false)
   const [editErr, setEditErr] = useState<string | null>(null)
 
-  const load = () => {
+  const load = useCallback(() => {
     if (preview) {
       setErr(null)
       setRace({ ...previewRaces[0] })
@@ -47,9 +47,12 @@ export default function AdminRaceDetail({ raceId, preview }: { raceId: string; p
         setRace(r); setRows(su); setCrew(cr)
       })
       .catch(e => setErr(e.message))
-  }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!preview) load() }, [raceId])
+  }, [preview, raceId])
+  useEffect(() => {
+    if (preview) return
+    const timer = window.setTimeout(() => { void load() }, 0)
+    return () => window.clearTimeout(timer)
+  }, [load, preview])
 
   const available = useMemo(() => (rows ?? []).filter(r => r.status === 'available'), [rows])
   const selected = useMemo(() => (rows ?? []).filter(r => r.status === 'selected'), [rows])

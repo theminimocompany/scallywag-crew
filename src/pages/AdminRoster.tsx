@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   fetchCrewAll, fetchCrewHistory, fetchAllSignups,
   approveCrew, updateCrew, addCrew, deleteCrew,
@@ -25,7 +25,7 @@ export default function AdminRoster({ crewId, preview }: { crewId?: string; prev
   const [busy, setBusy] = useState(false)
   const [confirming, setConfirming] = useState<'decline' | 'delete' | null>(preview === 'delete' ? 'delete' : null)
 
-  const load = () => {
+  const load = useCallback(() => {
     if (preview) {
       setErr(null)
       setCrew(preview === 'empty' ? [] : previewCrew.map(person => ({ ...person })))
@@ -36,9 +36,12 @@ export default function AdminRoster({ crewId, preview }: { crewId?: string; prev
     Promise.all([fetchCrewAll(), fetchAllSignups()])
       .then(([c, s]) => { setCrew(c); setSignups(s) })
       .catch(e => setErr(e.message))
-  }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!preview) load() }, [])
+  }, [preview])
+  useEffect(() => {
+    if (preview) return
+    const timer = window.setTimeout(() => { void load() }, 0)
+    return () => window.clearTimeout(timer)
+  }, [load, preview])
 
   useEffect(() => {
     if (!preview && crewId && crew) {
