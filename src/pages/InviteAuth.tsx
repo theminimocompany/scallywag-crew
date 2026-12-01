@@ -247,8 +247,8 @@ export default function InviteAuth({ token, preview }: { token: string; preview?
           </form>
 
           {mode === 'signin' && (
-            <div className="cl-auth-form__meta">
-              <ClButton variant="text" type="button" onClick={setPasswordInstead}>
+            <div className="cl-auth-form__meta" style={{ justifyContent: 'flex-start', marginTop: 16 }}>
+              <ClButton variant="text" type="button" onClick={setPasswordInstead} style={{ textAlign: 'left' }}>
                 Forgot password or need to set your first one?
               </ClButton>
             </div>
