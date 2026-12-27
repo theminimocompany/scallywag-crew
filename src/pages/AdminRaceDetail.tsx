@@ -12,6 +12,13 @@ import { currentTenantSlug } from '@/lib/tenant'
 import { previewCrew, previewRaceRows, previewRaces } from '@/pages/adminPreviewData'
 
 type Row = Signup & { crew: Pick<Crew, 'id' | 'name' | 'is_approved'> }
+
+const crewNameOrder = new Intl.Collator('en', { sensitivity: 'base' })
+function compareCrewNames(a: Row, b: Row): number {
+  return crewNameOrder.compare(a.crew.name.trim(), b.crew.name.trim())
+    || a.crew_id.localeCompare(b.crew_id)
+}
+
 export type AdminRaceDetailPreview = 'default' | 'loading' | 'error' | 'edit' | 'empty'
 
 export default function AdminRaceDetail({ raceId, preview }: { raceId: string; preview?: AdminRaceDetailPreview }) {
@@ -54,8 +61,8 @@ export default function AdminRaceDetail({ raceId, preview }: { raceId: string; p
     return () => window.clearTimeout(timer)
   }, [load, preview])
 
-  const available = useMemo(() => (rows ?? []).filter(r => r.status === 'available'), [rows])
-  const selected = useMemo(() => (rows ?? []).filter(r => r.status === 'selected'), [rows])
+  const available = useMemo(() => (rows ?? []).filter(r => r.status === 'available').sort(compareCrewNames), [rows])
+  const selected = useMemo(() => (rows ?? []).filter(r => r.status === 'selected').sort(compareCrewNames), [rows])
 
   const addable = useMemo(() => {
     if (!crew || !rows) return []
@@ -140,7 +147,7 @@ export default function AdminRaceDetail({ raceId, preview }: { raceId: string; p
     if (!race || !rows) return
     const when = new Date(race.race_date + 'T00:00:00')
       .toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
-    const names = selected.map(r => r.crew.name).sort()
+    const names = selected.map(r => r.crew.name)
     const time = race.start_time?.slice(0, 5)
     const text = [
       `*${race.name}*`,
