@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Plus } from 'lucide-react'
 import { navigate } from '@/lib/hash'
-import { CrewlistBrand } from '@/components/CrewlistUI'
+import { CrewlistBrand, TeamBrand } from '@/components/CrewlistUI'
 import './home-mockups.css'
 import { offshoreRacingImage } from './offshore-racing-image'
 
@@ -100,6 +100,72 @@ function ProductPreview({ dark = false, wordmarkTo = '/mockups' }: { dark?: bool
           {['Alex · Helm', 'Morgan · Trim', 'Sam · Bow'].map((name, index) => (
             <div key={name}><span className="product-avatar">{name.slice(0, 1)}</span><span>{name}</span><span className="product-status">{index === 2 ? 'Pending' : 'Available'}</span></div>
           ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function AdminProductPreview() {
+  const available = ['Chris Wong']
+  const selected = ['Alex Chan', 'Morgan Lee']
+  return (
+    <div className="product-preview admin-showcase" aria-label="Crewlist product preview showing race sign-ups and final crew selection">
+      <div className="admin-showcase-top">
+        <TeamBrand teamName="Endurance" />
+        <div className="admin-showcase-nav" aria-hidden="true">
+          <span className="is-active">Races</span>
+          <span>Crew</span>
+          <span>Import</span>
+          <span>Settings</span>
+        </div>
+        <span className="admin-showcase-signout" aria-hidden="true">Sign out</span>
+      </div>
+      <div className="admin-showcase-body">
+        <div className="admin-showcase-heading">
+          <div>
+            <p className="cl-eyebrow">Race crew</p>
+            <h3>Harbour Series · Race 4</h3>
+            <p>Saturday, 28 November <span>13:30 · Victoria Harbour</span></p>
+          </div>
+          <span className="admin-showcase-edit" aria-hidden="true">Edit race details</span>
+        </div>
+        <div className="admin-showcase-search">
+          <span>Search approved crew</span>
+          <div>Type a crew name…</div>
+        </div>
+        <div className="admin-showcase-columns">
+          <section>
+            <div>
+              <p className="cl-eyebrow">Sign-ups</p>
+              <h4>Available · {available.length}</h4>
+            </div>
+            <div className="admin-showcase-panel">
+              {available.map(name => (
+                <div className="admin-showcase-row" key={name}>
+                  <strong>{name}</strong>
+                  <div aria-hidden="true"><span>Select</span><span className="is-remove">×</span></div>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section>
+            <div>
+              <p className="cl-eyebrow">Final crew</p>
+              <h4>Selected · {selected.length}</h4>
+            </div>
+            <div className="admin-showcase-panel is-selected">
+              {selected.map(name => (
+                <div className="admin-showcase-row" key={name}>
+                  <strong>{name}</strong>
+                  <div aria-hidden="true"><span>Deselect</span><span className="is-remove">×</span></div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+        <div className="admin-showcase-copy" aria-hidden="true">
+          Copy crew list for WhatsApp ({selected.length})
         </div>
       </div>
     </div>
@@ -253,8 +319,8 @@ export function SoftwareHome({ production = false }: { production?: boolean }) {
           </section>
 
           <section id="software-product" className="software-product">
-            <ProductPreview wordmarkTo={homePath} />
-            <p className="software-caption">A shared race schedule, with availability visible before you commit the crew.</p>
+            <AdminProductPreview />
+            <p className="software-caption">Review sign-ups, select the final crew and copy the race-ready list for WhatsApp.</p>
           </section>
 
           <section className="software-feature-block">
@@ -262,7 +328,7 @@ export function SoftwareHome({ production = false }: { production?: boolean }) {
             <h2>One operational view. Fewer places to check.</h2>
             <div className="software-feature-rows">
               <article><span>01</span><div><h3>Race schedule</h3><p>Publish upcoming races and keep dates, times and locations together.</p></div></article>
-              <article><span>02</span><div><h3>Crew availability</h3><p>See who is available, unavailable or still to respond without chasing individual replies.</p></div></article>
+              <article><span>02</span><div><h3>Crew selection</h3><p>See available sign-ups, select the final crew and keep the race list current.</p></div></article>
               <article><span>03</span><div><h3>Shared administration</h3><p>Invite co-admins so one person does not have to carry every update.</p></div></article>
               <article><span>04</span><div><h3>Direct sailor access</h3><p>Your crew uses the link you already share. No account creation slows them down.</p></div></article>
             </div>
@@ -275,7 +341,7 @@ export function SoftwareHome({ production = false }: { production?: boolean }) {
               <li><strong>Create the team.</strong><span>Name it, reserve its unique link and add your crew.</span></li>
               <li><strong>Publish races.</strong><span>Give sailors the current schedule and sign-up window.</span></li>
               <li><strong>Share once.</strong><span>Send the same direct link through WhatsApp, email or your crew channel.</span></li>
-              <li><strong>Build the race crew.</strong><span>Use live availability instead of reconciling scattered replies.</span></li>
+              <li><strong>Build the race crew.</strong><span>Select from available sign-ups, then copy the finished list for WhatsApp.</span></li>
             </ol>
           </section>
 

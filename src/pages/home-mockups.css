@@ -330,7 +330,7 @@
   --r-bg: var(--r-primitive-black);
   --r-text: var(--r-primitive-white);
   --r-accent: var(--r-primitive-orange);
-  --r-button-bg: var(--r-accent);
+  --r-button-bg: var(--r-primitive-black);
   background: var(--r-bg);
   color: var(--r-text);
   font-family: 'Archivo Variable', sans-serif;
@@ -395,6 +395,36 @@
 .racing-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 100px; padding: 20px 28px; border-top: 1px solid #343434; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.08em; }
 .racing-signin { display: inline-flex; align-items: center; gap: 8px; justify-self: end; min-height: 44px; padding: 0; border: 0; background: transparent; color: #fff; cursor: pointer; }
 .racing-signin svg { width: 16px; }
+
+/* Production homepage: a static, faithful race-crew selection showcase. */
+.admin-showcase { border-color: #d7e4f5; background: #f7faff; color: #101828; }
+.admin-showcase-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 64px; padding: 0 24px; border-bottom: 1px solid #d7e4f5; background: #fff; }
+.admin-showcase-top .cl-team-brand { font-size: 15px; }
+.admin-showcase-nav { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.admin-showcase-nav > span { padding: 10px 12px; border-radius: 7px; color: #475467; font-size: 14px; line-height: 1.4; }
+.admin-showcase-nav > span.is-active { background: #eef5ff; color: #0064e6; }
+.admin-showcase-signout { justify-self: end; padding: 10px 12px; border: 1px solid #d7e4f5; border-radius: 7px; background: #fff; font-size: 13px; line-height: 1.4; }
+.admin-showcase-body { padding: 30px; }
+.admin-showcase-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+.admin-showcase-heading h3 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; letter-spacing: -0.04em; }
+.admin-showcase-heading p:last-child { margin: 14px 0 0; color: #475467; font-size: 14px; line-height: 1.5; }
+.admin-showcase-heading p:last-child > span { margin-left: 18px; }
+.admin-showcase-edit { flex: none; padding: 10px 12px; border: 1px solid #d7e4f5; border-radius: 7px; background: #fff; font-size: 13px; line-height: 1.4; }
+.admin-showcase-search { margin-top: 28px; }
+.admin-showcase-search > span { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.admin-showcase-search > div { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #d7e4f5; border-radius: 7px; background: #fff; color: #98a2b3; font-size: 14px; }
+.admin-showcase-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 28px; }
+.admin-showcase-columns section { min-width: 0; }
+.admin-showcase-columns .cl-eyebrow { margin-bottom: 10px; }
+.admin-showcase-columns h4 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+.admin-showcase-panel { margin-top: 20px; overflow: hidden; border: 1px solid #d7e4f5; border-radius: 12px; background: #fff; }
+.admin-showcase-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; padding: 12px 16px; }
+.admin-showcase-row + .admin-showcase-row { border-top: 1px solid #eef2f6; }
+.admin-showcase-row > strong { min-width: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.admin-showcase-row > div { display: flex; flex: none; align-items: center; gap: 8px; }
+.admin-showcase-row > div > span { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border: 1px solid #d7e4f5; border-radius: 7px; background: #fff; color: #475467; font-size: 13px; line-height: 1; }
+.admin-showcase-row > div > span.is-remove { width: 36px; padding: 0; border-color: #f1d2cf; color: #b42318; }
+.admin-showcase-copy { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 28px; padding: 0 18px; border-radius: 7px; background: #0064e6; color: #fff; font-size: 14px; font-weight: 600; text-align: center; }
 
 @media (max-width: 1024px) {
   .maritime-hero h1 { font-size: clamp(54px, 7vw, 72px); }
@@ -486,6 +516,41 @@
   .racing-panel h2 { font-size: 32px; }
   .racing-panel p { font-size: 12px; }
   .racing-nav-cta { padding-inline: 12px; font-size: 10px; }
+}
+
+@media (max-width: 768px) {
+  .admin-showcase-top { grid-template-columns: 1fr auto; min-height: 100px; padding: 0 16px 8px; }
+  .admin-showcase-top .cl-team-brand, .admin-showcase-signout { align-self: end; margin-bottom: 8px; }
+  .admin-showcase-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+  .admin-showcase-body { padding: 24px; }
+  .admin-showcase-heading { flex-direction: column; gap: 16px; }
+  .admin-showcase-heading h3 { font-size: 25px; }
+  .admin-showcase-heading p:last-child > span { display: block; margin: 6px 0 0; }
+  .admin-showcase-columns { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 600px) {
+  .admin-showcase-body { padding: 24px 16px; }
+  .admin-showcase-edit, .admin-showcase-search, .admin-showcase-columns .cl-eyebrow { display: none; }
+  .admin-showcase-heading p:last-child > span { display: none; }
+  .admin-showcase-columns { margin-top: 28px; }
+  .admin-showcase-copy { margin-top: 24px; }
+}
+
+@media (max-width: 360px) {
+  .admin-showcase-top { padding-inline: 12px; }
+  .admin-showcase-top .cl-team-brand { font-size: 14px; gap: 6px; }
+  .admin-showcase-top .cl-team-brand > span:last-child { font-size: 10px; }
+  .admin-showcase-nav { gap: 2px; }
+  .admin-showcase-nav > span { padding: 8px; font-size: 12px; }
+  .admin-showcase-signout { padding: 8px; font-size: 12px; }
+  .admin-showcase-body { padding-inline: 12px; }
+  .admin-showcase-heading h3 { font-size: 22px; }
+  .admin-showcase-row { gap: 8px; padding-inline: 12px; }
+  .admin-showcase-row > strong { font-size: 14px; }
+  .admin-showcase-row > div { gap: 6px; }
+  .admin-showcase-row > div > span { min-height: 34px; padding-inline: 8px; font-size: 12px; }
+  .admin-showcase-row > div > span.is-remove { width: 34px; padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
