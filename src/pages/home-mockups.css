@@ -519,8 +519,8 @@
 }
 
 @media (max-width: 768px) {
-  .admin-showcase-top { grid-template-columns: 1fr auto; min-height: 100px; padding: 0 16px 8px; }
-  .admin-showcase-top .cl-team-brand, .admin-showcase-signout { align-self: end; margin-bottom: 8px; }
+  .admin-showcase-top { grid-template-columns: 1fr auto; grid-template-rows: 56px 40px; min-height: 112px; padding: 8px 24px; }
+  .admin-showcase-top .cl-team-brand, .admin-showcase-signout { align-self: center; margin-bottom: 0; }
   .admin-showcase-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
   .admin-showcase-body { padding: 24px; }
   .admin-showcase-heading { flex-direction: column; gap: 16px; }
@@ -538,7 +538,7 @@
 }
 
 @media (max-width: 360px) {
-  .admin-showcase-top { padding-inline: 12px; }
+  .admin-showcase-top { padding-inline: 16px; }
   .admin-showcase-top .cl-team-brand { font-size: 14px; gap: 6px; }
   .admin-showcase-top .cl-team-brand > span:last-child { font-size: 10px; }
   .admin-showcase-nav { gap: 2px; }
