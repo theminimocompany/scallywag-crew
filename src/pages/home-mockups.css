@@ -330,7 +330,7 @@
   --r-bg: var(--r-primitive-black);
   --r-text: var(--r-primitive-white);
   --r-accent: var(--r-primitive-orange);
-  --r-button-bg: var(--r-primitive-black);
+  --r-button-bg: var(--r-accent);
   background: var(--r-bg);
   color: var(--r-text);
   font-family: 'Archivo Variable', sans-serif;
